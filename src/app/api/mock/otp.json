@@ -1,0 +1,6 @@
+{
+  "code": "123456",
+  "expiresIn": 120,
+  "maxAttempts": 5,
+  "verified": false
+}
