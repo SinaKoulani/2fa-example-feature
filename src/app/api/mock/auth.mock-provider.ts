@@ -7,11 +7,33 @@ let otpExpiresAt = Date.now() + authMock.otp.expiresIn * 1000;
 let otpAttempts = 0;
 let isOtpVerified = false;
 
+// Password reset state
+let resetTokenExpiresAt = 0;
+
 export const mockAuthProvider: AuthProvider = {
   async requestPasswordReset(email) {
-    return email === authMock.resetPassword.email
-      ? undefined
-      : Promise.reject(new Error("Email not found"));
+    if (email !== authMock.resetPassword.email) {
+      throw new Error("Email not found");
+    }
+
+    resetTokenExpiresAt = Date.now() + authMock.resetPassword.expiresIn * 1000;
+  },
+
+  async changePassword(token, newPassword) {
+    if (token !== authMock.resetPassword.token) {
+      throw new Error("Invalid reset token");
+    }
+
+    if (Date.now() > resetTokenExpiresAt || resetTokenExpiresAt === 0) {
+      throw new Error("Reset token has expired");
+    }
+
+    if (newPassword.length < authMock.resetPassword.passwordMinLength) {
+      throw new Error("Password is too short");
+    }
+
+    // Invalidate the token after successful password change.
+    resetTokenExpiresAt = 0;
   },
 
   async verifyOtp(code) {

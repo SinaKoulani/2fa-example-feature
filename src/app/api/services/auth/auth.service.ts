@@ -22,4 +22,8 @@ export class AuthService {
   requestPasswordReset(email: string): Promise<void> {
     return this.provider.requestPasswordReset(email);
   }
+
+  changePassword(token: string, newPassword: string): Promise<void> {
+    return this.provider.changePassword(token, newPassword);
+  }
 }
