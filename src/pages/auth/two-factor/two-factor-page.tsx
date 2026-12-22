@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { ShieldCheck } from "lucide-react";
 
+import { otpSchema } from "@/app/validation/auth/otp.schema";
+import { authService } from "@/app/api/services/auth/auth.config";
+import { ApiError } from "@/app/api/errors/api.error";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,9 +16,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
-
 export function TwoFactorPage() {
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -24,11 +25,18 @@ export function TwoFactorPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const validation = otpSchema.safeParse({ code });
+
+    if (!validation.success) {
+      setMessage(validation.error.issues[0].message);
+      return;
+    }
+
     setIsLoading(true);
     setMessage("");
 
     try {
-      const isValid = await authService.verifyTwoFactor(code);
+      const isValid = await authService.verifyTwoFactor(validation.data.code);
 
       if (isValid) {
         setIsVerified(true);

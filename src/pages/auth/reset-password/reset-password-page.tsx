@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 
+import { resetPasswordRequestSchema } from "@/app/validation/auth/reset-password.schema";
+import { authService } from "@/app/api/services/auth/auth.config";
+import { ApiError } from "@/app/api/errors/api.error";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,9 +16,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
-
 export function ResetPasswordPage() {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -24,11 +25,18 @@ export function ResetPasswordPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const validation = resetPasswordRequestSchema.safeParse({ email });
+
+    if (!validation.success) {
+      setMessage(validation.error.issues[0].message);
+      return;
+    }
+
     setIsLoading(true);
     setMessage("");
 
     try {
-      await authService.requestPasswordReset(email);
+      await authService.requestPasswordReset(validation.data.email);
 
       setIsSubmitted(true);
       setMessage("Password reset instructions have been sent.");
@@ -36,7 +44,9 @@ export function ResetPasswordPage() {
       setMessage(
         error instanceof ApiError
           ? error.displayMessage
-          : "Something went wrong. Please try again.",
+          : error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
       );
     } finally {
       setIsLoading(false);
