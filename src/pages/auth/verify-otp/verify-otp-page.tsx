@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { MailCheck } from "lucide-react";
 
 import { otpSchema } from "@/app/validation/auth/otp.schema";
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
+import { verifyEmailOtp } from "@/app/api/services/auth/auth.service";
+import { Route } from "@/routes/auth/verify-otp";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export function VerifyOtpPage() {
+  const { purpose } = Route.useSearch();
+
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
@@ -36,39 +38,16 @@ export function VerifyOtpPage() {
     setMessage("");
 
     try {
-      const isValid = await authService.verifyOtp(validation.data.code);
+      const result = await verifyEmailOtp(purpose, validation.data.code);
 
-      if (isValid) {
+      if (result.isOK) {
         setIsVerified(true);
-        setMessage("Your email has been verified successfully.");
+        setMessage(result.data.message);
       } else {
-        setMessage("Invalid verification code. Please try again.");
+        setMessage(result.error.displayMessage);
       }
-    } catch (error) {
-      setMessage(
-        error instanceof ApiError
-          ? error.displayMessage
-          : "Something went wrong. Please try again.",
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  async function handleResend() {
-    setIsLoading(true);
-    setMessage("");
-
-    try {
-      await authService.resendOtp();
-      setCode("");
-      setMessage("A verification code has been sent.");
-    } catch (error) {
-      setMessage(
-        error instanceof ApiError
-          ? error.displayMessage
-          : "Unable to resend the verification code.",
-      );
+    } catch {
+      setMessage("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -87,8 +66,7 @@ export function VerifyOtpPage() {
           </CardTitle>
 
           <CardDescription className="text-sm leading-6">
-            We've sent a 6-digit verification code to your email address. Enter
-            the code below to verify your account.
+            Enter the 6-digit verification code sent to your email address.
           </CardDescription>
         </CardHeader>
 
@@ -134,19 +112,6 @@ export function VerifyOtpPage() {
               {message}
             </p>
           )}
-
-          <p className="text-center text-sm text-muted-foreground">
-            Didn't receive the code?{" "}
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto p-0"
-              onClick={handleResend}
-              disabled={isLoading || isVerified}
-            >
-              Resend code
-            </Button>
-          </p>
         </CardContent>
       </Card>
     </main>

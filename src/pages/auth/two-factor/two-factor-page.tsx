@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { ShieldCheck } from "lucide-react";
 
-import { otpSchema } from "@/app/validation/auth/otp.schema";
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
+import { twoFactorSchema } from "@/app/validation/auth/two-factor.schema";
+import { verifyTwoFactorPassword } from "@/app/api/services/auth/auth.service";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export function TwoFactorPage() {
-  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
   const [message, setMessage] = useState("");
@@ -25,7 +24,7 @@ export function TwoFactorPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const validation = otpSchema.safeParse({ code });
+    const validation = twoFactorSchema.safeParse({ password });
 
     if (!validation.success) {
       setMessage(validation.error.issues[0].message);
@@ -36,20 +35,16 @@ export function TwoFactorPage() {
     setMessage("");
 
     try {
-      const isValid = await authService.verifyTwoFactor(validation.data.code);
+      const result = await verifyTwoFactorPassword(validation.data.password);
 
-      if (isValid) {
+      if (result.isOK) {
         setIsVerified(true);
-        setMessage("Two-factor authentication successful.");
+        setMessage(result.data.message);
       } else {
-        setMessage("Invalid verification code. Please try again.");
+        setMessage(result.error.displayMessage);
       }
-    } catch (error) {
-      setMessage(
-        error instanceof ApiError
-          ? error.displayMessage
-          : "Something went wrong. Please try again.",
-      );
+    } catch {
+      setMessage("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -68,30 +63,22 @@ export function TwoFactorPage() {
           </CardTitle>
 
           <CardDescription className="text-sm leading-6">
-            Enter the 6-digit verification code from your authenticator app to
-            continue.
+            Enter your two-factor authentication password to continue.
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="space-y-2">
-              <Label htmlFor="code">Verification code</Label>
+              <Label htmlFor="password">Two-factor password</Label>
 
               <Input
-                id="code"
-                name="code"
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                placeholder="000000"
-                maxLength={6}
-                pattern="[0-9]{6}"
-                value={code}
-                onChange={(event) =>
-                  setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
-                }
-                className="text-center text-xl tracking-[0.5em]"
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
                 disabled={isLoading || isVerified}
               />
