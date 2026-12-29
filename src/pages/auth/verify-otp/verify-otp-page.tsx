@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, MailCheck } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { CheckCircle2, MailCheck, ShieldCheck } from "lucide-react";
 
 import { otpSchema } from "@/app/validation/auth/otp.schema";
 import { verifyEmailOtp } from "@/app/api/services/auth/two-factor.service";
@@ -18,6 +19,7 @@ import { Label } from "@/components/ui/label";
 
 export function VerifyOtpPage() {
   const { purpose } = Route.useSearch();
+  const navigate = useNavigate();
 
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -43,6 +45,7 @@ export function VerifyOtpPage() {
       if (result.isOK) {
         setIsVerified(true);
         setMessage(result.data.message);
+        setCode("");
       } else {
         setMessage(result.error.displayMessage);
       }
@@ -94,13 +97,23 @@ export function VerifyOtpPage() {
 
         <CardContent className="space-y-6">
           {isVerified ? (
-            <p
-              role="status"
-              aria-live="polite"
-              className="text-center text-sm text-muted-foreground"
-            >
-              {message}
-            </p>
+            <>
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-center text-sm text-muted-foreground"
+              >
+                {message}
+              </p>
+
+              <Button
+                className="w-full"
+                onClick={() => navigate({ to: "/auth/two-factor" })}
+              >
+                <ShieldCheck className="mr-2 size-4" />
+                Back to Two-Factor Settings
+              </Button>
+            </>
           ) : (
             <>
               <form className="space-y-4" onSubmit={handleSubmit}>
@@ -134,6 +147,7 @@ export function VerifyOtpPage() {
               {message && (
                 <p
                   role="alert"
+                  aria-live="polite"
                   className="text-center text-sm text-destructive"
                 >
                   {message}
