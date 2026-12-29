@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 
 import { enableTwoFactorSchema } from "@/app/validation/auth/enable-two-factor.schema";
-import { enableTwoFactor } from "@/app/api/services/auth/auth.service";
+import { enableTwoFactor } from "@/app/api/services/auth/two-factor.service";
 
 import { Button } from "@/components/ui/button";
 import {

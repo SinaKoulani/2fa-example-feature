@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ShieldCheck } from "lucide-react";
 
 import { twoFactorSchema } from "@/app/validation/auth/two-factor.schema";
-import { verifyTwoFactorPassword } from "@/app/api/services/auth/auth.service";
+import { verifyTwoFactorPassword } from "@/app/api/services/auth/two-factor.service";
 
 import { Button } from "@/components/ui/button";
 import {

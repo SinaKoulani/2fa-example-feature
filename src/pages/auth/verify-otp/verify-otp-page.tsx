@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { MailCheck } from "lucide-react";
+import { CheckCircle2, MailCheck } from "lucide-react";
 
 import { otpSchema } from "@/app/validation/auth/otp.schema";
-import { verifyEmailOtp } from "@/app/api/services/auth/auth.service";
+import { verifyEmailOtp } from "@/app/api/services/auth/two-factor.service";
 import { Route } from "@/routes/auth/verify-otp";
 
 import { Button } from "@/components/ui/button";
@@ -53,57 +53,47 @@ export function VerifyOtpPage() {
     }
   }
 
+  const successTitle =
+    purpose === "enable_2fa"
+      ? "Two-Factor Authentication Enabled"
+      : "Recovery Email Updated";
+
+  const successDescription =
+    purpose === "enable_2fa"
+      ? "Your account is now protected with two-factor authentication."
+      : "Your recovery email has been successfully updated.";
+
   return (
     <main className="flex min-h-svh items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <MailCheck className="size-6" />
+          <div
+            className={`mx-auto flex size-12 items-center justify-center rounded-full ${
+              isVerified
+                ? "bg-green-500/10 text-green-600"
+                : "bg-primary/10 text-primary"
+            }`}
+          >
+            {isVerified ? (
+              <CheckCircle2 className="size-6" />
+            ) : (
+              <MailCheck className="size-6" />
+            )}
           </div>
 
           <CardTitle className="text-2xl font-semibold">
-            Verify your email
+            {isVerified ? successTitle : "Verify your email"}
           </CardTitle>
 
           <CardDescription className="text-sm leading-6">
-            Enter the 6-digit verification code sent to your email address.
+            {isVerified
+              ? successDescription
+              : "Enter the 6-digit verification code sent to your email address."}
           </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div className="space-y-2">
-              <Label htmlFor="otp">Verification code</Label>
-
-              <Input
-                id="otp"
-                name="otp"
-                type="text"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                placeholder="000000"
-                maxLength={6}
-                pattern="[0-9]{6}"
-                value={code}
-                onChange={(event) =>
-                  setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
-                }
-                className="text-center text-xl tracking-[0.5em]"
-                required
-                disabled={isLoading || isVerified}
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isLoading || isVerified}
-            >
-              {isLoading ? "Please wait..." : "Verify email"}
-            </Button>
-          </form>
-
-          {message && (
+          {isVerified ? (
             <p
               role="status"
               aria-live="polite"
@@ -111,6 +101,45 @@ export function VerifyOtpPage() {
             >
               {message}
             </p>
+          ) : (
+            <>
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div className="space-y-2">
+                  <Label htmlFor="otp">Verification code</Label>
+
+                  <Input
+                    id="otp"
+                    name="otp"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    placeholder="000000"
+                    maxLength={6}
+                    pattern="[0-9]{6}"
+                    value={code}
+                    onChange={(event) =>
+                      setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                    className="text-center text-xl tracking-[0.5em]"
+                    required
+                    disabled={isLoading}
+                  />
+                </div>
+
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                  {isLoading ? "Please wait..." : "Verify email"}
+                </Button>
+              </form>
+
+              {message && (
+                <p
+                  role="alert"
+                  className="text-center text-sm text-destructive"
+                >
+                  {message}
+                </p>
+              )}
+            </>
           )}
         </CardContent>
       </Card>
