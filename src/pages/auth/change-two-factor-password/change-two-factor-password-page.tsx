@@ -27,9 +27,22 @@ const changeTwoFactorPasswordSchema = z
       .min(8, "Password must be at least 8 characters.")
       .max(32, "Password must not exceed 32 characters."),
   })
-  .refine((data) => data.newPassword === data.confirmNewPassword, {
-    message: "Passwords do not match.",
-    path: ["confirmNewPassword"],
+  .superRefine((data, context) => {
+    if (data.newPassword !== data.confirmNewPassword) {
+      context.addIssue({
+        code: "custom",
+        message: "Passwords do not match.",
+        path: ["confirmNewPassword"],
+      });
+    }
+
+    if (data.newPassword === data.currentPassword) {
+      context.addIssue({
+        code: "custom",
+        message: "New password must be different from current password.",
+        path: ["newPassword"],
+      });
+    }
   });
 
 export function ChangeTwoFactorPasswordPage() {
@@ -97,6 +110,7 @@ export function ChangeTwoFactorPasswordPage() {
               <Label htmlFor="currentPassword">Current password</Label>
               <Input
                 id="currentPassword"
+                name="currentPassword"
                 type="password"
                 autoComplete="current-password"
                 value={currentPassword}
@@ -110,6 +124,7 @@ export function ChangeTwoFactorPasswordPage() {
               <Label htmlFor="newPassword">New password</Label>
               <Input
                 id="newPassword"
+                name="newPassword"
                 type="password"
                 autoComplete="new-password"
                 value={newPassword}
@@ -123,6 +138,7 @@ export function ChangeTwoFactorPasswordPage() {
               <Label htmlFor="confirmNewPassword">Confirm new password</Label>
               <Input
                 id="confirmNewPassword"
+                name="confirmNewPassword"
                 type="password"
                 autoComplete="new-password"
                 value={confirmNewPassword}

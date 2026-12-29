@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { resetPasswordRequestSchema } from "@/app/validation/auth/reset-password.schema";
 import { forgotPassword } from "@/app/api/services/auth/auth.service";
@@ -44,7 +44,7 @@ export function ResetPasswordPage() {
         setMessage(result.error.displayMessage);
       }
     } catch {
-      setMessage("something went wrong. Please try again later.");
+      setMessage("Something went wrong. Please try again later.");
     } finally {
       setIsLoading(false);
     }
@@ -104,17 +104,6 @@ export function ResetPasswordPage() {
               {message}
             </p>
           )}
-
-          <div className="text-center">
-            <Button
-              type="button"
-              variant="link"
-              className="gap-2 text-muted-foreground"
-            >
-              <ArrowLeft className="size-4" />
-              Back to sign in
-            </Button>
-          </div>
         </CardContent>
       </Card>
     </main>
