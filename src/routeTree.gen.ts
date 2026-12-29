@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as AuthChangePasswordRouteImport } from './routes/auth/change-password'
 import { Route as AuthChangeRecoveryEmailRouteImport } from './routes/auth/change-recovery-email'
+import { Route as AuthChangeTwoFactorPasswordRouteImport } from './routes/auth/change-two-factor-password'
 import { Route as AuthEnableTwoFactorRouteImport } from './routes/auth/enable-two-factor'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as AuthTwoFactorRouteImport } from './routes/auth/two-factor'
@@ -32,6 +33,12 @@ const AuthChangeRecoveryEmailRoute = AuthChangeRecoveryEmailRouteImport.update({
   path: '/change-recovery-email',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const AuthChangeTwoFactorPasswordRoute =
+  AuthChangeTwoFactorPasswordRouteImport.update({
+    id: '/change-two-factor-password',
+    path: '/change-two-factor-password',
+    getParentRoute: () => AuthRouteRoute,
+  } as any)
 const AuthEnableTwoFactorRoute = AuthEnableTwoFactorRouteImport.update({
   id: '/enable-two-factor',
   path: '/enable-two-factor',
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
+  '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
+  '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
@@ -76,6 +85,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
+  '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/change-password'
     | '/auth/change-recovery-email'
+    | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
     | '/auth/reset-password'
     | '/auth/two-factor'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/change-password'
     | '/auth/change-recovery-email'
+    | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
     | '/auth/reset-password'
     | '/auth/two-factor'
@@ -105,6 +117,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/auth/change-password'
     | '/auth/change-recovery-email'
+    | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
     | '/auth/reset-password'
     | '/auth/two-factor'
@@ -136,6 +149,13 @@ declare module '@tanstack/react-router' {
       path: '/change-recovery-email'
       fullPath: '/auth/change-recovery-email'
       preLoaderRoute: typeof AuthChangeRecoveryEmailRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/auth/change-two-factor-password': {
+      id: '/auth/change-two-factor-password'
+      path: '/change-two-factor-password'
+      fullPath: '/auth/change-two-factor-password'
+      preLoaderRoute: typeof AuthChangeTwoFactorPasswordRouteImport
       parentRoute: typeof AuthRouteRoute
     }
     '/auth/enable-two-factor': {
@@ -172,6 +192,7 @@ declare module '@tanstack/react-router' {
 interface AuthRouteRouteChildren {
   AuthChangePasswordRoute: typeof AuthChangePasswordRoute
   AuthChangeRecoveryEmailRoute: typeof AuthChangeRecoveryEmailRoute
+  AuthChangeTwoFactorPasswordRoute: typeof AuthChangeTwoFactorPasswordRoute
   AuthEnableTwoFactorRoute: typeof AuthEnableTwoFactorRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthTwoFactorRoute: typeof AuthTwoFactorRoute
@@ -181,6 +202,7 @@ interface AuthRouteRouteChildren {
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthChangePasswordRoute: AuthChangePasswordRoute,
   AuthChangeRecoveryEmailRoute: AuthChangeRecoveryEmailRoute,
+  AuthChangeTwoFactorPasswordRoute: AuthChangeTwoFactorPasswordRoute,
   AuthEnableTwoFactorRoute: AuthEnableTwoFactorRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthTwoFactorRoute: AuthTwoFactorRoute,
