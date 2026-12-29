@@ -8,134 +8,157 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteRouteImport } from './routes/auth/route'
-import { Route as AuthChangePasswordRouteImport } from './routes/auth/change-password'
-import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
-import { Route as AuthTwoFactorRouteImport } from './routes/auth/two-factor'
-import { Route as AuthVerifyOtpRouteImport } from './routes/auth/verify-otp'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as AuthRouteRouteImport } from "./routes/auth/route";
+import { Route as AuthChangePasswordRouteImport } from "./routes/auth/change-password";
+import { Route as AuthResetPasswordRouteImport } from "./routes/auth/reset-password";
+import { Route as AuthTwoFactorRouteImport } from "./routes/auth/two-factor";
+import { Route as AuthVerifyOtpRouteImport } from "./routes/auth/verify-otp";
+import { Route as AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRouteImport } from "./routes/auth/enable-two-factor";
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+  id: "/auth",
+  path: "/auth",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthChangePasswordRoute = AuthChangePasswordRouteImport.update({
-  id: '/change-password',
-  path: '/change-password',
+  id: "/change-password",
+  path: "/change-password",
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+  id: "/reset-password",
+  path: "/reset-password",
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const AuthTwoFactorRoute = AuthTwoFactorRouteImport.update({
-  id: '/two-factor',
-  path: '/two-factor',
+  id: "/two-factor",
+  path: "/two-factor",
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const AuthVerifyOtpRoute = AuthVerifyOtpRouteImport.update({
-  id: '/verify-otp',
-  path: '/verify-otp',
+  id: "/verify-otp",
+  path: "/verify-otp",
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
+const AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute =
+  AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRouteImport.update(
+    {
+      id: "/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor",
+      path: "/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor",
+      getParentRoute: () => AuthRouteRoute,
+    } as any,
+  );
 
 export interface FileRoutesByFullPath {
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
-  '/auth/reset-password': typeof AuthResetPasswordRoute
-  '/auth/two-factor': typeof AuthTwoFactorRoute
-  '/auth/verify-otp': typeof AuthVerifyOtpRoute
+  "/auth": typeof AuthRouteRouteWithChildren;
+  "/auth/change-password": typeof AuthChangePasswordRoute;
+  "/auth/reset-password": typeof AuthResetPasswordRoute;
+  "/auth/two-factor": typeof AuthTwoFactorRoute;
+  "/auth/verify-otp": typeof AuthVerifyOtpRoute;
+  "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor": typeof AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute;
 }
 export interface FileRoutesByTo {
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
-  '/auth/reset-password': typeof AuthResetPasswordRoute
-  '/auth/two-factor': typeof AuthTwoFactorRoute
-  '/auth/verify-otp': typeof AuthVerifyOtpRoute
+  "/auth": typeof AuthRouteRouteWithChildren;
+  "/auth/change-password": typeof AuthChangePasswordRoute;
+  "/auth/reset-password": typeof AuthResetPasswordRoute;
+  "/auth/two-factor": typeof AuthTwoFactorRoute;
+  "/auth/verify-otp": typeof AuthVerifyOtpRoute;
+  "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor": typeof AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
-  '/auth/reset-password': typeof AuthResetPasswordRoute
-  '/auth/two-factor': typeof AuthTwoFactorRoute
-  '/auth/verify-otp': typeof AuthVerifyOtpRoute
+  __root__: typeof rootRouteImport;
+  "/auth": typeof AuthRouteRouteWithChildren;
+  "/auth/change-password": typeof AuthChangePasswordRoute;
+  "/auth/reset-password": typeof AuthResetPasswordRoute;
+  "/auth/two-factor": typeof AuthTwoFactorRoute;
+  "/auth/verify-otp": typeof AuthVerifyOtpRoute;
+  "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor": typeof AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/auth'
-    | '/auth/change-password'
-    | '/auth/reset-password'
-    | '/auth/two-factor'
-    | '/auth/verify-otp'
-  fileRoutesByTo: FileRoutesByTo
+    | "/auth"
+    | "/auth/change-password"
+    | "/auth/reset-password"
+    | "/auth/two-factor"
+    | "/auth/verify-otp"
+    | "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/auth'
-    | '/auth/change-password'
-    | '/auth/reset-password'
-    | '/auth/two-factor'
-    | '/auth/verify-otp'
+    | "/auth"
+    | "/auth/change-password"
+    | "/auth/reset-password"
+    | "/auth/two-factor"
+    | "/auth/verify-otp"
+    | "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
   id:
-    | '__root__'
-    | '/auth'
-    | '/auth/change-password'
-    | '/auth/reset-password'
-    | '/auth/two-factor'
-    | '/auth/verify-otp'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/auth"
+    | "/auth/change-password"
+    | "/auth/reset-password"
+    | "/auth/two-factor"
+    | "/auth/verify-otp"
+    | "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/change-password': {
-      id: '/auth/change-password'
-      path: '/change-password'
-      fullPath: '/auth/change-password'
-      preLoaderRoute: typeof AuthChangePasswordRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/auth/reset-password': {
-      id: '/auth/reset-password'
-      path: '/reset-password'
-      fullPath: '/auth/reset-password'
-      preLoaderRoute: typeof AuthResetPasswordRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/auth/two-factor': {
-      id: '/auth/two-factor'
-      path: '/two-factor'
-      fullPath: '/auth/two-factor'
-      preLoaderRoute: typeof AuthTwoFactorRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/auth/verify-otp': {
-      id: '/auth/verify-otp'
-      path: '/verify-otp'
-      fullPath: '/auth/verify-otp'
-      preLoaderRoute: typeof AuthVerifyOtpRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
+    "/auth": {
+      id: "/auth";
+      path: "/auth";
+      fullPath: "/auth";
+      preLoaderRoute: typeof AuthRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/auth/change-password": {
+      id: "/auth/change-password";
+      path: "/change-password";
+      fullPath: "/auth/change-password";
+      preLoaderRoute: typeof AuthChangePasswordRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
+    "/auth/reset-password": {
+      id: "/auth/reset-password";
+      path: "/reset-password";
+      fullPath: "/auth/reset-password";
+      preLoaderRoute: typeof AuthResetPasswordRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
+    "/auth/two-factor": {
+      id: "/auth/two-factor";
+      path: "/two-factor";
+      fullPath: "/auth/two-factor";
+      preLoaderRoute: typeof AuthTwoFactorRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
+    "/auth/verify-otp": {
+      id: "/auth/verify-otp";
+      path: "/verify-otp";
+      fullPath: "/auth/verify-otp";
+      preLoaderRoute: typeof AuthVerifyOtpRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
+    "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor": {
+      id: "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
+      path: "/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
+      fullPath: "/auth/iw3ina@Junior:/media/Sina/front/2fa-example-feature$ yarn build yarn run v1/22/22 $ tsc -b && vite build vite v8/4/4 building client environment for production/ ✓ 2615 modules transformed/ computing gzip size/ dist/index/html                                              0/46 kB │ gzip:   0/29 kB dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN/woff2    7/42 kB dist/assets/geist-vietnamese-wght-normal-6IgcOCM7/woff2      8/00 kB dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp/woff2       15/08 kB dist/assets/geist-latin-ext-wght-normal-DC-KSUi6/woff2      16/51 kB dist/assets/geist-latin-wght-normal-BgDaEnEv/woff2          29/40 kB dist/assets/index-DwH3NNIo/css                              31/50 kB │ gzip:   6/36 kB dist/assets/route-Bk1SY11k/js                                0/16 kB │ gzip:   0/15 kB dist/assets/two-factor-BpOQjUZr/js                           2/15 kB │ gzip:   1/11 kB dist/assets/verify-otp-CH5tC1YH/js                           2/28 kB │ gzip:   1/18 kB dist/assets/reset-password-Bxwsm6vM/js                       2/39 kB │ gzip:   1/18 kB dist/assets/change-password-C4_mX63J/js                      2/58 kB │ gzip:   1/20 kB dist/assets/label-CxW6Mi-f/js                              107/69 kB │ gzip:  40/46 kB dist/assets/index-CHFMoxqe/js                              375/27 kB │ gzip: 117/44 kB  ✓ built in 386ms Done in 2/60s/ iw3ina@Junior:/media/Sina/front/enable-two-factor";
+      preLoaderRoute: typeof AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
   }
 }
 
 interface AuthRouteRouteChildren {
-  AuthChangePasswordRoute: typeof AuthChangePasswordRoute
-  AuthResetPasswordRoute: typeof AuthResetPasswordRoute
-  AuthTwoFactorRoute: typeof AuthTwoFactorRoute
-  AuthVerifyOtpRoute: typeof AuthVerifyOtpRoute
+  AuthChangePasswordRoute: typeof AuthChangePasswordRoute;
+  AuthResetPasswordRoute: typeof AuthResetPasswordRoute;
+  AuthTwoFactorRoute: typeof AuthTwoFactorRoute;
+  AuthVerifyOtpRoute: typeof AuthVerifyOtpRoute;
+  AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute: typeof AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute;
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
@@ -143,15 +166,17 @@ const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthTwoFactorRoute: AuthTwoFactorRoute,
   AuthVerifyOtpRoute: AuthVerifyOtpRoute,
-}
+  AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute:
+    AuthIw3inaAtJuniorChar58MediaSinaFront2faExampleFeatureyarnbuildyarnrunv12222tscBChar38Char38vitebuildvitev844buildingclientenvironmentforproductionChar100032615modulestransformedcomputinggzipsizedistIndexHtml046kBChar9474gzipChar58029kBdistAssetsGeistCyrillicExtWghtNormalDjL33GNWoff2742kBdistAssetsGeistVietnameseWghtNormal6IgcOCM7Woff2800kBdistAssetsGeistCyrillicWghtNormalBEAKL7JpWoff21508kBdistAssetsGeistLatinExtWghtNormalDCKSUi6Woff21651kBdistAssetsGeistLatinWghtNormalBgDaEnEvWoff22940kBdistAssetsIndexDwH3NNIoCss3150kBChar9474gzipChar58636kBdistAssetsRouteBk1SY11kJs016kBChar9474gzipChar58015kBdistAssetsTwoFactorBpOQjUZrJs215kBChar9474gzipChar58111kBdistAssetsVerifyOtpCH5tC1YHJs228kBChar9474gzipChar58118kBdistAssetsResetPasswordBxwsm6vMJs239kBChar9474gzipChar58118kBdistAssetsChangePasswordC4_mX63JJs258kBChar9474gzipChar58120kBdistAssetsLabelCxW6MiFJs10769kBChar9474gzipChar584046kBdistAssetsIndexCHFMoxqeJs37527kBChar9474gzipChar5811744kBChar10003builtin386msDonein260siw3inaAtJuniorChar58MediaSinaFrontEnableTwoFactorRoute,
+};
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
   AuthRouteRouteChildren,
-)
+);
 
 const rootRouteChildren: RootRouteChildren = {
   AuthRouteRoute: AuthRouteRouteWithChildren,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
