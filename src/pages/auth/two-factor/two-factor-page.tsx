@@ -1,10 +1,6 @@
-import { useState, type FormEvent } from "react";
-import { ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { KeyRound, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 
-import { twoFactorSchema } from "@/app/validation/auth/two-factor.schema";
-import { verifyTwoFactorPassword } from "@/app/api/services/auth/two-factor.service";
-
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -12,50 +8,35 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
+const actions = [
+  {
+    title: "Enable Two-Factor Authentication",
+    description: "Set up two-factor authentication for your account.",
+    to: "/auth/enable-two-factor",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Change Two-Factor Password",
+    description: "Update your current two-factor authentication password.",
+    to: "/auth/change-two-factor-password",
+    icon: LockKeyhole,
+  },
+  {
+    title: "Change Recovery Email",
+    description: "Update the email address used for recovery.",
+    to: "/auth/change-recovery-email",
+    icon: Mail,
+  },
+] as const;
 
 export function TwoFactorPage() {
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isVerified, setIsVerified] = useState(false);
-  const [message, setMessage] = useState("");
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const validation = twoFactorSchema.safeParse({ password });
-
-    if (!validation.success) {
-      setMessage(validation.error.issues[0].message);
-      return;
-    }
-
-    setIsLoading(true);
-    setMessage("");
-
-    try {
-      const result = await verifyTwoFactorPassword(validation.data.password);
-
-      if (result.isOK) {
-        setIsVerified(true);
-        setMessage(result.data.message);
-      } else {
-        setMessage(result.error.displayMessage);
-      }
-    } catch {
-      setMessage("Something went wrong. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
   return (
     <main className="flex min-h-svh items-center justify-center bg-muted/40 p-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-lg">
         <CardHeader className="space-y-3 text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <ShieldCheck className="size-6" />
+            <KeyRound className="size-6" />
           </div>
 
           <CardTitle className="text-2xl font-semibold">
@@ -63,45 +44,27 @@ export function TwoFactorPage() {
           </CardTitle>
 
           <CardDescription className="text-sm leading-6">
-            Enter your two-factor authentication password to continue.
+            Manage your two-factor authentication settings.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-6">
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div className="space-y-2">
-              <Label htmlFor="password">Two-factor password</Label>
-
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                disabled={isLoading || isVerified}
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={isLoading || isVerified}
+        <CardContent className="space-y-3">
+          {actions.map(({ title, description, to, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className="flex items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted"
             >
-              {isLoading ? "Please wait..." : "Verify and continue"}
-            </Button>
-          </form>
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                <Icon className="size-5" />
+              </div>
 
-          {message && (
-            <p
-              role="status"
-              aria-live="polite"
-              className="text-center text-sm text-muted-foreground"
-            >
-              {message}
-            </p>
-          )}
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{title}</p>
+                <p className="text-sm text-muted-foreground">{description}</p>
+              </div>
+            </Link>
+          ))}
         </CardContent>
       </Card>
     </main>
