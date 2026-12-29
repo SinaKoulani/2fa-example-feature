@@ -14,6 +14,7 @@ import { Route as AuthChangePasswordRouteImport } from './routes/auth/change-pas
 import { Route as AuthChangeRecoveryEmailRouteImport } from './routes/auth/change-recovery-email'
 import { Route as AuthChangeTwoFactorPasswordRouteImport } from './routes/auth/change-two-factor-password'
 import { Route as AuthEnableTwoFactorRouteImport } from './routes/auth/enable-two-factor'
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth/reset-password'
 import { Route as AuthTwoFactorRouteImport } from './routes/auth/two-factor'
 import { Route as AuthVerifyOtpRouteImport } from './routes/auth/verify-otp'
@@ -44,6 +45,11 @@ const AuthEnableTwoFactorRoute = AuthEnableTwoFactorRouteImport.update({
   path: '/enable-two-factor',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
   '/auth/verify-otp': typeof AuthVerifyOtpRoute
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
   '/auth/verify-otp': typeof AuthVerifyOtpRoute
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/two-factor': typeof AuthTwoFactorRoute
   '/auth/verify-otp': typeof AuthVerifyOtpRoute
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
+    | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/two-factor'
     | '/auth/verify-otp'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
+    | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/two-factor'
     | '/auth/verify-otp'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
+    | '/auth/forgot-password'
     | '/auth/reset-password'
     | '/auth/two-factor'
     | '/auth/verify-otp'
@@ -165,6 +177,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthEnableTwoFactorRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/auth/forgot-password': {
+      id: '/auth/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/auth/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
     '/auth/reset-password': {
       id: '/auth/reset-password'
       path: '/reset-password'
@@ -194,6 +213,7 @@ interface AuthRouteRouteChildren {
   AuthChangeRecoveryEmailRoute: typeof AuthChangeRecoveryEmailRoute
   AuthChangeTwoFactorPasswordRoute: typeof AuthChangeTwoFactorPasswordRoute
   AuthEnableTwoFactorRoute: typeof AuthEnableTwoFactorRoute
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthTwoFactorRoute: typeof AuthTwoFactorRoute
   AuthVerifyOtpRoute: typeof AuthVerifyOtpRoute
@@ -204,6 +224,7 @@ const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthChangeRecoveryEmailRoute: AuthChangeRecoveryEmailRoute,
   AuthChangeTwoFactorPasswordRoute: AuthChangeTwoFactorPasswordRoute,
   AuthEnableTwoFactorRoute: AuthEnableTwoFactorRoute,
+  AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthTwoFactorRoute: AuthTwoFactorRoute,
   AuthVerifyOtpRoute: AuthVerifyOtpRoute,
