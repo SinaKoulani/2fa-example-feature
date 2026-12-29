@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 
 import { resetPasswordRequestSchema } from "@/app/validation/auth/reset-password.schema";
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
+import { forgotPassword } from "@/app/api/services/auth/auth.service";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -36,18 +35,16 @@ export function ResetPasswordPage() {
     setMessage("");
 
     try {
-      await authService.requestPasswordReset(validation.data.email);
+      const result = await forgotPassword(validation.data.email);
 
-      setIsSubmitted(true);
-      setMessage("Password reset instructions have been sent.");
-    } catch (error) {
-      setMessage(
-        error instanceof ApiError
-          ? error.displayMessage
-          : error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
-      );
+      if (result.isOK) {
+        setIsSubmitted(true);
+        setMessage(result.data.message);
+      } else {
+        setMessage(result.error.displayMessage);
+      }
+    } catch {
+      setMessage("something went wrong. Please try again later.");
     } finally {
       setIsLoading(false);
     }

@@ -1,29 +1,28 @@
-import type { AuthProvider } from "./auth.provider";
+import { httpRequest } from "../../http/http.helper";
 
-export class AuthService {
-  private readonly provider: AuthProvider;
+type MessageResponse = {
+  message: string;
+};
+/**
+ * Request a password reset email for the given email address.
+ */
+export async function forgotPassword(email: string) {
+  const response = await httpRequest<MessageResponse>({
+    method: "POST",
+    url: "/auth/forgot-password",
+    data: { email },
+  });
+  return response;
+}
 
-  constructor(provider: AuthProvider) {
-    this.provider = provider;
-  }
-
-  verifyOtp(code: string): Promise<boolean> {
-    return this.provider.verifyOtp(code);
-  }
-
-  resendOtp(): Promise<void> {
-    return this.provider.resendOtp();
-  }
-
-  verifyTwoFactor(code: string): Promise<boolean> {
-    return this.provider.verifyTwoFactor(code);
-  }
-
-  requestPasswordReset(email: string): Promise<void> {
-    return this.provider.requestPasswordReset(email);
-  }
-
-  changePassword(token: string, newPassword: string): Promise<void> {
-    return this.provider.changePassword(token, newPassword);
-  }
+/**
+ *Resets the user's password using the reset token received by email.
+ */
+export async function resetPassword(token: string, password: string) {
+  const response = await httpRequest<MessageResponse>({
+    method: "POST",
+    url: "/auth/reset-password",
+    data: { token, password },
+  });
+  return response;
 }

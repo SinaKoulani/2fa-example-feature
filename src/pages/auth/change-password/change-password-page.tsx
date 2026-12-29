@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { LockKeyhole } from "lucide-react";
 
-import { authService } from "@/app/api/services/auth/auth.config";
-import { ApiError } from "@/app/api/errors/api.error";
+import { resetPassword } from "@/app/api/services/auth/auth.service";
 import { changePasswordSchema } from "@/app/validation/auth/change-password.schema";
 
 import { Button } from "@/components/ui/button";
@@ -47,18 +46,16 @@ export function ChangePasswordPage() {
     setMessage("");
 
     try {
-      await authService.changePassword(token, validation.data.password);
+      const result = await resetPassword(token, validation.data.password);
 
-      setIsSubmitted(true);
-      setMessage("Your password has been changed successfully.");
-    } catch (error) {
-      setMessage(
-        error instanceof ApiError
-          ? error.displayMessage
-          : error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
-      );
+      if (result.isOK) {
+        setIsSubmitted(true);
+        setMessage(result.data.message);
+      } else {
+        setMessage(result.error.displayMessage);
+      }
+    } catch {
+      setMessage("Something went wrong . Please try again later .");
     } finally {
       setIsLoading(false);
     }
