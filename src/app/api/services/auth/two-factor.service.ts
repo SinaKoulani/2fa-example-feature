@@ -44,17 +44,6 @@ export async function verifyEmailOtp(purpose: EmailOtpPurpose, code: string) {
 }
 
 /**
- * Verifies the two-factor authentication password.
- */
-export async function verifyTwoFactorPassword(password: string) {
-  return httpRequest<MessageResponse>({
-    method: "POST",
-    url: "/auth/2fa/password/verify",
-    data: { password },
-  });
-}
-
-/**
  * Changes the two-factor authentication password.
  */
 export async function changeTwoFactorPassword(

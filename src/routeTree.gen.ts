@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
-import { Route as AuthChangePasswordRouteImport } from './routes/auth/change-password'
 import { Route as AuthChangeRecoveryEmailRouteImport } from './routes/auth/change-recovery-email'
 import { Route as AuthChangeTwoFactorPasswordRouteImport } from './routes/auth/change-two-factor-password'
 import { Route as AuthEnableTwoFactorRouteImport } from './routes/auth/enable-two-factor'
@@ -23,11 +22,6 @@ const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthChangePasswordRoute = AuthChangePasswordRouteImport.update({
-  id: '/change-password',
-  path: '/change-password',
-  getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthChangeRecoveryEmailRoute = AuthChangeRecoveryEmailRouteImport.update({
   id: '/change-recovery-email',
@@ -68,7 +62,6 @@ const AuthVerifyOtpRoute = AuthVerifyOtpRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
@@ -79,7 +72,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
@@ -91,7 +83,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/auth': typeof AuthRouteRouteWithChildren
-  '/auth/change-password': typeof AuthChangePasswordRoute
   '/auth/change-recovery-email': typeof AuthChangeRecoveryEmailRoute
   '/auth/change-two-factor-password': typeof AuthChangeTwoFactorPasswordRoute
   '/auth/enable-two-factor': typeof AuthEnableTwoFactorRoute
@@ -104,7 +95,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/auth'
-    | '/auth/change-password'
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
@@ -115,7 +105,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
-    | '/auth/change-password'
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
@@ -126,7 +115,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/auth'
-    | '/auth/change-password'
     | '/auth/change-recovery-email'
     | '/auth/change-two-factor-password'
     | '/auth/enable-two-factor'
@@ -148,13 +136,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/auth/change-password': {
-      id: '/auth/change-password'
-      path: '/change-password'
-      fullPath: '/auth/change-password'
-      preLoaderRoute: typeof AuthChangePasswordRouteImport
-      parentRoute: typeof AuthRouteRoute
     }
     '/auth/change-recovery-email': {
       id: '/auth/change-recovery-email'
@@ -209,7 +190,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthRouteRouteChildren {
-  AuthChangePasswordRoute: typeof AuthChangePasswordRoute
   AuthChangeRecoveryEmailRoute: typeof AuthChangeRecoveryEmailRoute
   AuthChangeTwoFactorPasswordRoute: typeof AuthChangeTwoFactorPasswordRoute
   AuthEnableTwoFactorRoute: typeof AuthEnableTwoFactorRoute
@@ -220,7 +200,6 @@ interface AuthRouteRouteChildren {
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
-  AuthChangePasswordRoute: AuthChangePasswordRoute,
   AuthChangeRecoveryEmailRoute: AuthChangeRecoveryEmailRoute,
   AuthChangeTwoFactorPasswordRoute: AuthChangeTwoFactorPasswordRoute,
   AuthEnableTwoFactorRoute: AuthEnableTwoFactorRoute,
