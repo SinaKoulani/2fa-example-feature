@@ -1,8 +1,5 @@
 import { httpRequest } from "../../http/http.helper";
-
-type MessageResponse = {
-  message: string;
-};
+import type { MessageResponse } from "../../types/api-response.type";
 
 export type EmailOtpPurpose = "enable_2fa" | "change_recovery_email";
 

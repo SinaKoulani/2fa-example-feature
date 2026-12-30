@@ -1,5 +1,4 @@
 import axios from "axios";
-import type { AxiosError } from "axios";
 
 interface ApiErrorResponse {
   message?: string | string[];
@@ -26,19 +25,17 @@ export class ApiError extends Error {
   }
 
   private static getMessage(error: unknown): string {
-    if (!axios.isAxiosError(error)) {
+    if (!axios.isAxiosError<ApiErrorResponse>(error)) {
       return error instanceof Error
         ? error.message
         : "An unexpected error occurred.";
     }
 
-    const axiosError = error as AxiosError<ApiErrorResponse>;
-
-    if (!axiosError.response) {
+    if (!error.response) {
       return "Unable to connect to the server.";
     }
 
-    const message = axiosError.response.data?.message;
+    const message = error.response.data?.message;
 
     if (Array.isArray(message)) {
       return message.filter(Boolean).join(", ");
@@ -52,12 +49,6 @@ export class ApiError extends Error {
   }
 
   public get redirectTo(): string | null {
-    switch (this.statusCode) {
-      case 401:
-        return "/auth/login";
-
-      default:
-        return null;
-    }
+    return this.statusCode === 401 ? "/auth/login" : null;
   }
 }
