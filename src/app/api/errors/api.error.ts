@@ -6,7 +6,6 @@ interface ApiErrorResponse {
 
 export class ApiError extends Error {
   public readonly statusCode: number;
-  public readonly displayMessage: string;
   public readonly originalError: unknown;
 
   constructor(error: unknown) {
@@ -14,14 +13,15 @@ export class ApiError extends Error {
       ? (error.response?.status ?? 0)
       : 0;
 
-    const displayMessage = ApiError.getMessage(error);
+    const message = ApiError.getMessage(error);
 
-    super(displayMessage);
+    super(message);
 
     this.name = "ApiError";
     this.statusCode = statusCode;
-    this.displayMessage = displayMessage;
     this.originalError = error;
+
+    Object.setPrototypeOf(this, ApiError.prototype);
   }
 
   private static getMessage(error: unknown): string {
@@ -48,7 +48,7 @@ export class ApiError extends Error {
     return "An unexpected API error occurred.";
   }
 
-  public get redirectTo(): string | null {
-    return this.statusCode === 401 ? "/auth/login" : null;
+  public get displayMessage(): string {
+    return this.message;
   }
 }

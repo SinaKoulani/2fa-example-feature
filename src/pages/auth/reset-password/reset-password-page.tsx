@@ -3,7 +3,6 @@ import { LockKeyhole } from "lucide-react";
 
 import { resetPassword } from "@/app/api/services/auth/auth.service";
 import { resetPasswordFormSchema } from "@/app/validation/auth/reset-password-form.schema";
-import { Route } from "@/routes/auth/reset-password";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,8 +15,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function ResetPasswordPage() {
-  const { token } = Route.useSearch();
+interface ResetPasswordPageProps {
+  token?: string;
+}
+
+export function ResetPasswordPage({ token }: ResetPasswordPageProps) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
