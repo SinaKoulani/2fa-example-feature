@@ -1,16 +1,12 @@
-import type { AxiosError, AxiosRequestConfig } from "axios";
+import type { AxiosRequestConfig } from "axios";
 
 import { ApiError } from "../errors/api.error";
 import { HttpEngine } from "./http.engine";
 
-type Input = AxiosRequestConfig;
+type Output<T> = { isOK: true; data: T } | { isOK: false; error: ApiError };
 
-type Output<T extends object> =
-  | { isOK: true; data: T }
-  | { isOK: false; error: ApiError };
-
-export async function httpRequest<T extends object>(
-  requestConfig: Input,
+export async function httpRequest<T>(
+  requestConfig: AxiosRequestConfig,
 ): Promise<Output<T>> {
   try {
     const response = await HttpEngine.http.request<T>(requestConfig);
@@ -19,10 +15,10 @@ export async function httpRequest<T extends object>(
       isOK: true,
       data: response.data,
     };
-  } catch (error) {
+  } catch (error: unknown) {
     return {
       isOK: false,
-      error: new ApiError(error as AxiosError),
+      error: new ApiError(error),
     };
   }
 }

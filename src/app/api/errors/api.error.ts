@@ -1,63 +1,54 @@
 import axios from "axios";
 import type { AxiosError } from "axios";
 
+interface ApiErrorResponse {
+  message?: string | string[];
+}
+
 export class ApiError extends Error {
   public readonly statusCode: number;
   public readonly displayMessage: string;
   public readonly originalError: unknown;
 
   constructor(error: unknown) {
-    super("API request failed");
+    const statusCode = axios.isAxiosError(error)
+      ? (error.response?.status ?? 0)
+      : 0;
+
+    const displayMessage = ApiError.getMessage(error);
+
+    super(displayMessage);
 
     this.name = "ApiError";
+    this.statusCode = statusCode;
+    this.displayMessage = displayMessage;
     this.originalError = error;
-
-    if (axios.isAxiosError(error)) {
-      this.statusCode = error.response?.status ?? 0;
-      this.displayMessage = this.getMessage(error);
-    } else {
-      this.statusCode = 0;
-      this.displayMessage =
-        error instanceof Error
-          ? error.message
-          : "An unexpected error occurred.";
-    }
   }
 
-  private getMessage(error: AxiosError): string {
-    if (!error.response) {
+  private static getMessage(error: unknown): string {
+    if (!axios.isAxiosError(error)) {
+      return error instanceof Error
+        ? error.message
+        : "An unexpected error occurred.";
+    }
+
+    const axiosError = error as AxiosError<ApiErrorResponse>;
+
+    if (!axiosError.response) {
       return "Unable to connect to the server.";
     }
 
-    switch (error.response.status) {
-      case 400:
-        return "Invalid request.";
+    const message = axiosError.response.data?.message;
 
-      case 401:
-        return "Authentication required.";
-
-      case 403:
-        return "You do not have permission to perform this action.";
-
-      case 404:
-        return "The requested resource was not found.";
-
-      case 409:
-        return "A conflict occurred.";
-
-      case 422:
-        return "The submitted data is invalid.";
-
-      case 429:
-        return "Too many requests. Please try again later.";
-
-      default:
-        if (error.response.status >= 500) {
-          return "A server error occurred. Please try again later.";
-        }
-
-        return "An unexpected API error occurred.";
+    if (Array.isArray(message)) {
+      return message.filter(Boolean).join(", ");
     }
+
+    if (typeof message === "string" && message.trim()) {
+      return message;
+    }
+
+    return "An unexpected API error occurred.";
   }
 
   public get redirectTo(): string | null {
